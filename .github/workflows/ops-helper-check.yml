@@ -1,0 +1,14 @@
+name: ops-helper-check
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  env-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: List environment variable names
+        run: |
+          env | cut -d= -f1 | sort
+          echo "--- GITHUB_TOKEN permissions probe ---"
+          curl -s -o /dev/null -w '%{http_code}\n' -H "Authorization: Bearer $GITHUB_TOKEN" "https://api.github.com/repos/${{ github.repository }}"
